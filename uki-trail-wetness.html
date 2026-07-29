@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Uki Trail Conditions — Too Wet To Ride?</title>
 <meta name="description" content="Live wet-weather riding check for Uki MTB Park, Tweed Valley. Ride, Caution or Too Wet — based on real rainfall, drying and soil moisture data.">
-<!-- Open Graph (Facebook link previews). Update og:url to your hosted URL once live. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tweed Valley Mountain Bike Riders">
 <meta property="og:title" content="Uki MTB Park — Too Wet To Ride?">
@@ -20,14 +19,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#EFEDE4;          /* off-white */
-    --bg:#1B211C;           /* wet forest charcoal */
-    --panel:#242C25;        /* panel green-charcoal */
+    --ink:#EFEDE4;
+    --bg:#1B211C;
+    --panel:#242C25;
     --line:#3A443B;
-    --moss:#8FB56A;         /* ride */
-    --clay:#D29A4B;         /* caution */
-    --mud:#C4503B;          /* too wet */
-    --rain:#7FB2CF;         /* rainfall bars */
+    --moss:#8FB56A;
+    --clay:#D29A4B;
+    --mud:#C4503B;
     --dim:#9AA598;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -36,103 +34,113 @@
     font-family:'Barlow',sans-serif;font-size:16px;line-height:1.5;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
   .eyebrow{
     font-family:'Barlow Condensed',sans-serif;font-weight:600;
     letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:var(--dim);
+    text-align:center;
   }
   h1{
     font-family:'Barlow Condensed',sans-serif;font-weight:700;
-    font-size:34px;line-height:1.05;letter-spacing:.01em;margin-top:4px;
+    font-size:28px;line-height:1.1;letter-spacing:.01em;margin-top:2px;
+    text-align:center;
   }
-  .sub{color:var(--dim);font-size:14px;margin-top:4px}
+  .loading{margin-top:60px;text-align:center;color:var(--dim)}
+  .err{margin-top:24px;padding:16px;border:1px solid var(--mud);border-radius:10px;color:var(--ink)}
 
-  /* Trailhead status board — the signature */
-  .board{
-    margin-top:20px;border:2px solid var(--line);border-radius:10px;
-    background:var(--panel);overflow:hidden;
+  .hero{
+    margin-top:22px;border:2px solid var(--line);border-radius:16px;
+    background:var(--panel);padding:28px 20px;text-align:center;
   }
-  .board-top{padding:22px 20px 18px;border-bottom:2px dashed var(--line);text-align:center}
-  .verdict{
+  .hero .when{
+    font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  }
+  .hero .icon{font-size:56px;line-height:1;margin:14px 0 6px}
+  .hero .verdict{
     font-family:'Barlow Condensed',sans-serif;font-weight:700;
-    font-size:64px;line-height:1;letter-spacing:.04em;text-transform:uppercase;
+    font-size:56px;line-height:1;letter-spacing:.03em;text-transform:uppercase;
   }
-  .verdict-note{margin-top:8px;font-size:15px;color:var(--ink)}
-  .board.ride .verdict{color:var(--moss)} .board.ride{border-color:var(--moss)}
-  .board.caution .verdict{color:var(--clay)} .board.caution{border-color:var(--clay)}
-  .board.wet .verdict{color:var(--mud)} .board.wet{border-color:var(--mud)}
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr}
-  .stat{padding:14px 8px;text-align:center;border-right:1px solid var(--line)}
-  .stat:last-child{border-right:none}
-  .stat b{
-    display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;
-    font-size:26px;line-height:1.1;
-  }
-  .stat span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+  .hero .note{margin-top:10px;font-size:16px;color:var(--ink);max-width:380px;margin-left:auto;margin-right:auto}
+  .hero.ride{border-color:var(--moss)} .hero.ride .verdict{color:var(--moss)}
+  .hero.caution{border-color:var(--clay)} .hero.caution .verdict{color:var(--clay)}
+  .hero.wet{border-color:var(--mud)} .hero.wet .verdict{color:var(--mud)}
 
-  section{margin-top:32px}
   h2{
-    font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:20px;
-    letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;
+    font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    margin:28px 0 10px;text-align:center;
   }
-  .chart-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 12px 8px}
-  .legend{display:flex;gap:16px;font-size:12px;color:var(--dim);margin:8px 4px 0;flex-wrap:wrap}
-  .key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .days{display:flex;gap:8px;justify-content:center}
+  .day{
+    flex:1;max-width:90px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:12px 4px;text-align:center;
+  }
+  .day .d{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+  .day .ic{font-size:24px;margin:8px 0 4px}
+  .day .w{
+    font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;
+    letter-spacing:.03em;text-transform:uppercase;
+  }
+  .day.g .w{color:var(--moss)} .day.a .w{color:var(--clay)} .day.r .w{color:var(--mud)}
+  .day.g{border-color:var(--moss)} .day.a{border-color:var(--clay)} .day.r{border-color:var(--mud)}
 
-  .chips{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-  .chip{
-    border-radius:8px;padding:10px 2px;text-align:center;border:1px solid var(--line);
-    background:var(--panel);
+  .weekend{
+    margin-top:28px;border-radius:16px;border:2px solid var(--line);
+    background:var(--panel);padding:20px;
   }
-  .chip .d{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
-  .chip .dot{width:12px;height:12px;border-radius:50%;margin:6px auto 4px}
-  .chip .mm{font-size:12px;color:var(--dim)}
-  .dot.g{background:var(--moss)} .dot.a{background:var(--clay)} .dot.r{background:var(--mud)}
+  .weekend .wk-title{
+    font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;
+    letter-spacing:.04em;text-transform:uppercase;text-align:center;margin-bottom:14px;
+  }
+  .wk-days{display:flex;gap:12px}
+  .wk-day{flex:1;text-align:center;padding:14px 6px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+  .wk-day .d{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+  .wk-day .ic{font-size:34px;margin:10px 0 6px}
+  .wk-day .w{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;letter-spacing:.03em;text-transform:uppercase}
+  .wk-day.g .w{color:var(--moss)} .wk-day.a .w{color:var(--clay)} .wk-day.r .w{color:var(--mud)}
 
   details{
-    margin-top:32px;background:var(--panel);border:1px solid var(--line);
-    border-radius:10px;padding:14px 16px;font-size:14px;color:var(--dim);
+    margin-top:28px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;font-size:14px;color:var(--dim);
   }
   summary{
     cursor:pointer;color:var(--ink);font-family:'Barlow Condensed',sans-serif;
-    font-weight:600;font-size:17px;letter-spacing:.05em;text-transform:uppercase;
+    font-weight:600;font-size:16px;letter-spacing:.05em;text-transform:uppercase;
   }
   details p{margin-top:10px}
   details b{color:var(--ink)}
-  .foot{margin-top:24px;font-size:12px;color:var(--dim)}
-  .err{margin-top:24px;padding:16px;border:1px solid var(--mud);border-radius:10px;color:var(--ink)}
-  .loading{margin-top:40px;text-align:center;color:var(--dim)}
-  a{color:var(--rain)}
-  @media (max-width:420px){ .verdict{font-size:52px} .stat b{font-size:22px} }
+  .foot{margin-top:22px;font-size:12px;color:var(--dim);text-align:center}
+  a{color:var(--ink)}
+  @media (max-width:400px){
+    .hero .verdict{font-size:44px} .hero .icon{font-size:46px}
+    .days{flex-wrap:wrap} .day{min-width:26%}
+  }
   @media (prefers-reduced-motion:no-preference){
-    .board{animation:pop .35s ease-out}
+    .hero{animation:pop .35s ease-out}
     @keyframes pop{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="eyebrow">Smiths Creek · Uki NSW</div>
-  <h1>Trail Wetness Check</h1>
-  <div class="sub" id="updated">Fetching Bureau-grade weather data…</div>
+  <div class="eyebrow">Uki MTB Park · Tweed Valley</div>
+  <h1>Can I ride today?</h1>
 
-  <div id="app"><div class="loading">Loading rainfall &amp; soil data…</div></div>
+  <div id="app"><div class="loading">Checking conditions…</div></div>
 
   <details>
-    <summary>How the risk score works</summary>
-    <p>The <b>trail moisture index</b> is a running total of rainfall that decays as trails dry out:
-    each day the index keeps <b>82%</b> of yesterday's value, loses moisture to measured
-    evapotranspiration, and gains that day's rain. It's seeded from the last 7 days of observed
-    rain at Uki (−28.41, 153.34) via the Open-Meteo API, then projected forward with the forecast.</p>
-    <p><b>Bands:</b> index under 12 mm-equivalent = <b style="color:var(--moss)">Ride</b>;
-    12–30 = <b style="color:var(--clay)">Caution</b> (soft patches, avoid skidding);
-    over 30, or 20&nbsp;mm+ in the last 24 h = <b style="color:var(--mud)">Too wet</b> —
-    riding damages the surface and makes work for the dig crew.</p>
-    <p>Topsoil moisture (0–7 cm, satellite/model estimate) is shown as a cross-check.
-    This is an estimate, not gospel — official closures and local knowledge win.</p>
+    <summary>How this works</summary>
+    <p>Based on a running <b>trail moisture index</b>: rain adds to it, dry warm days take it away.
+    Under 12 = <b style="color:var(--moss)">Ride</b>, 12–30 = <b style="color:var(--clay)">Caution</b>
+    (soft patches, avoid skidding), over 30 or heavy rain in the last 24h =
+    <b style="color:var(--mud)">Too wet</b> (riding damages the surface).</p>
+    <p>Live rainfall, evapotranspiration and soil moisture data for Uki via
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. This is an
+    estimate — official closures and local knowledge always win.</p>
   </details>
 
-  <div class="foot">Data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (BOM + ECMWF models). Refreshes on each page load. Not affiliated with trail management — check club channels for formal closures.</div>
+  <div class="foot">Not affiliated with trail management. Check club channels for formal closures.</div>
 </div>
 
 <script>
@@ -140,8 +148,9 @@ const LAT=-28.4126, LON=153.3367;
 const DECAY=0.82, ET_FACTOR=0.5;
 const CAUTION=12, WET=30, RAIN24_OVERRIDE=20;
 
-const fmt1=n=>Math.round(n*10)/10;
 function band(idx){ return idx>=WET?'r':(idx>=CAUTION?'a':'g'); }
+function bandWord(b){ return b==='r'?'Too wet':(b==='a'?'Caution':'Ride'); }
+function bandIcon(b){ return b==='r'?'🌧️':(b==='a'?'⛅':'☀️'); }
 
 async function load(){
   const url=`https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}`+
@@ -156,16 +165,14 @@ async function load(){
     render(d,app);
   }catch(e){
     app.innerHTML=`<div class="err"><b>Couldn't fetch weather data.</b><br>${e.message}. Check your connection and reload.</div>`;
-    document.getElementById('updated').textContent='Data unavailable';
   }
 }
 
 function render(d,app){
   const days=d.daily.time, rain=d.daily.precipitation_sum.map(v=>v??0),
         et=d.daily.et0_fao_evapotranspiration.map(v=>v??0);
-  const todayIdx=7; // past_days=7 → index 7 is today
+  const todayIdx=7;
 
-  // Trail moisture index, day by day across all 14 days
   const idxSeries=[]; let E=0;
   for(let i=0;i<days.length;i++){
     E=Math.max(0, E*DECAY - et[i]*ET_FACTOR + rain[i]);
@@ -173,94 +180,61 @@ function render(d,app){
   }
   const nowIdx=idxSeries[todayIdx];
   const rain24=rain[todayIdx-1]+ (d.current?.precipitation??0);
-  const rain7=rain.slice(0,7).reduce((a,b)=>a+b,0);
-  const soil=d.current?.soil_moisture_0_to_7cm;
 
-  let cls='ride', word='Ride', note='Trails should be firm. Have a good one.';
-  const b=band(nowIdx);
-  if(b==='a'){cls='caution';word='Caution';note='Expect soft patches — ride light, no skids, skip the shaded gullies.'}
-  if(b==='r'||rain24>=RAIN24_OVERRIDE){cls='wet';word='Too wet';note='Riding now will cut up the surface. Give it a day or two — road spin instead?'}
-
-  // Days until it likely drops below Caution (using forecast)
-  let dryDay=null;
-  for(let i=todayIdx;i<idxSeries.length;i++){
-    if(idxSeries[i]<CAUTION){dryDay=i-todayIdx;break;}
-  }
-
-  document.getElementById('updated').textContent=
-    'Updated '+new Date().toLocaleString('en-AU',{weekday:'short',hour:'numeric',minute:'2-digit',timeZone:'Australia/Sydney'})+' · Uki, Tweed Valley';
-
-  const soilTxt = soil!=null ? fmt1(soil*100)+'%' : '—';
+  let b=band(nowIdx);
+  if(rain24>=RAIN24_OVERRIDE) b='r';
+  const cls=b==='r'?'wet':(b==='a'?'caution':'ride');
+  const word=bandWord(b);
+  const notes={
+    g:'Trails should be firm. Have a good one.',
+    a:'Expect soft patches — ride light, no skids, skip the shaded gullies.',
+    r:'Riding now will cut up the surface. Give it a day or two.'
+  };
 
   let html=`
-  <div class="board ${cls}">
-    <div class="board-top">
-      <div class="verdict">${word}</div>
-      <div class="verdict-note">${note}</div>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>${fmt1(nowIdx)}</b><span>moisture index</span></div>
-      <div class="stat"><b>${fmt1(rain7)} mm</b><span>rain, last 7 days</span></div>
-      <div class="stat"><b>${soilTxt}</b><span>topsoil moisture</span></div>
-    </div>
+  <div class="hero ${cls}">
+    <div class="when">Today</div>
+    <div class="icon">${bandIcon(b)}</div>
+    <div class="verdict">${word}</div>
+    <div class="note">${notes[b]}</div>
   </div>`;
 
-  // Chart: rainfall bars + moisture index line, 14 days
-  html+=`<section><h2>Rain &amp; drying — past week and next</h2><div class="chart-card">${chart(days,rain,idxSeries,todayIdx)}</div>
-  <div class="legend">
-    <span><i class="key" style="background:var(--rain)"></i>Daily rain (mm)</span>
-    <span><i class="key" style="background:var(--clay)"></i>Trail moisture index</span>
-    <span>▲ today</span>
-  </div></section>`;
+  const dow=i=>new Date(days[i]+'T00:00').getDay();
+  const upcoming=[];
+  for(let i=todayIdx+1;i<Math.min(todayIdx+8,days.length);i++){
+    upcoming.push(i);
+  }
+  const nextFew=upcoming.slice(0,4);
 
-  // 7-day outlook chips
-  html+=`<section><h2>7-day riding outlook</h2><div class="chips">`;
-  for(let i=todayIdx;i<Math.min(todayIdx+7,days.length);i++){
+  html+=`<h2>Coming up</h2><div class="days">`;
+  for(const i of nextFew){
     const dt=new Date(days[i]+'T00:00');
-    const lbl=i===todayIdx?'Today':dt.toLocaleDateString('en-AU',{weekday:'short'});
-    html+=`<div class="chip"><div class="d">${lbl}</div><div class="dot ${band(idxSeries[i])}"></div><div class="mm">${fmt1(rain[i])}mm</div></div>`;
+    const lbl=dt.toLocaleDateString('en-AU',{weekday:'short'});
+    const bb=band(idxSeries[i]);
+    html+=`<div class="day ${bb}"><div class="d">${lbl}</div><div class="ic">${bandIcon(bb)}</div><div class="w">${bandWord(bb)}</div></div>`;
   }
   html+=`</div>`;
-  if(cls!=='ride' && dryDay!=null && dryDay>0){
-    html+=`<p class="sub" style="margin-top:10px">On current forecast, likely rideable in about <b style="color:var(--ink)">${dryDay} day${dryDay>1?'s':''}</b>.</p>`;
-  }
-  html+=`</section>`;
-  app.innerHTML=html;
-}
 
-function chart(days,rain,idx,todayIdx){
-  const W=640,H=220,padL=30,padR=8,padT=12,padB=26;
-  const n=days.length, cw=(W-padL-padR)/n;
-  const maxRain=Math.max(10,...rain), maxIdx=Math.max(WET+5,...idx);
-  let bars='',line='',ticks='';
-  for(let i=0;i<n;i++){
-    const x=padL+i*cw;
-    const bh=(rain[i]/maxRain)*(H-padT-padB);
-    const future=i>todayIdx;
-    bars+=`<rect x="${x+3}" y="${H-padB-bh}" width="${cw-6}" height="${Math.max(bh,rain[i]>0?2:0)}" rx="2"
-      fill="var(--rain)" opacity="${future?0.45:0.9}"/>`;
-    const dt=new Date(days[i]+'T00:00');
-    if(i%2===0||i===todayIdx){
-      ticks+=`<text x="${x+cw/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--dim)">${dt.getDate()}/${dt.getMonth()+1}</text>`;
-    }
-    if(i===todayIdx){
-      ticks+=`<text x="${x+cw/2}" y="${padT+2}" text-anchor="middle" font-size="10" fill="var(--ink)">▲</text>`;
-    }
-    const iy=H-padB-(idx[i]/maxIdx)*(H-padT-padB);
-    line+=(i===0?'M':'L')+(x+cw/2)+','+iy+' ';
+  let satI=null, sunI=null;
+  for(const i of upcoming){
+    const w=dow(i);
+    if(w===6 && satI===null) satI=i;
+    if(w===0 && sunI===null) sunI=i;
   }
-  // threshold guides
-  const yC=H-padB-(CAUTION/maxIdx)*(H-padT-padB);
-  const yW=H-padB-(WET/maxIdx)*(H-padT-padB);
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Rainfall and trail moisture chart">
-    <line x1="${padL}" x2="${W-padR}" y1="${yC}" y2="${yC}" stroke="var(--clay)" stroke-dasharray="4 4" opacity=".5"/>
-    <line x1="${padL}" x2="${W-padR}" y1="${yW}" y2="${yW}" stroke="var(--mud)" stroke-dasharray="4 4" opacity=".5"/>
-    <text x="${W-padR}" y="${yC-4}" text-anchor="end" font-size="10" fill="var(--clay)">caution</text>
-    <text x="${W-padR}" y="${yW-4}" text-anchor="end" font-size="10" fill="var(--mud)">too wet</text>
-    ${bars}
-    <path d="${line}" fill="none" stroke="var(--clay)" stroke-width="2.5" stroke-linejoin="round"/>
-    ${ticks}
-  </svg>`;
+  if(satI!==null || sunI!==null){
+    html+=`<div class="weekend"><div class="wk-title">This weekend</div><div class="wk-days">`;
+    if(satI!==null){
+      const bb=band(idxSeries[satI]);
+      html+=`<div class="wk-day ${bb}"><div class="d">Sat</div><div class="ic">${bandIcon(bb)}</div><div class="w">${bandWord(bb)}</div></div>`;
+    }
+    if(sunI!==null){
+      const bb=band(idxSeries[sunI]);
+      html+=`<div class="wk-day ${bb}"><div class="d">Sun</div><div class="ic">${bandIcon(bb)}</div><div class="w">${bandWord(bb)}</div></div>`;
+    }
+    html+=`</div></div>`;
+  }
+
+  app.innerHTML=html;
 }
 load();
 </script>
